@@ -82,7 +82,13 @@ export default function UpgradeModal({ onClose, onRestore, source }: UpgradeModa
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
+    <div
+      className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4"
+      onClick={(e) => {
+        // Only a click on the dimmed backdrop itself closes; clicks inside the card don't.
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
         ref={dialogRef}
         role="dialog"
