@@ -18,12 +18,16 @@ invariants have a proving test in `api/_lib.test.ts`:
 | no email → null | ✅ |
 | wrong price/product → null | ✅ (rejects) |
 | price rotated but product matches → active | ✅ |
-| **$0 / `no_payment_required` → active** | ❌ (R1 / A1) |
-| **partial refund → does NOT revoke** | ❌ (R3 / A2) |
-| full refund → revokes | ⚠️ helper not extracted |
+| **$0 / `no_payment_required` → active** | ✅ (R1 / A1 closed 2026-07-24) |
+| **partial refund → does NOT revoke** | ✅ (R3 / A2 closed 2026-09-04) |
+| full refund → revokes | ✅ (`isFullRefund`, extracted + tested) |
 | idempotent record (upsert on session id) | ⚠️ implicit (PK), no test |
 
-Goal: every row ✅ with a pure unit test. Fill top-down by backlog rank.
+Goal: every row ✅ with a pure unit test. Fill top-down by backlog rank. **Verified
+2026-12-04 (Trust Ledger) against `api/_lib.test.ts`** — the three rows above read
+❌/⚠️ while R1/R3 had already closed months earlier (2026-07-24, 2026-09-04) and
+`isFullRefund` was a tested, extracted pure helper; this table had never been moved
+off its 2026-07-12 seed.
 
 ## Build / CI health
 
