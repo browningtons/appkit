@@ -21,7 +21,7 @@ invariants have a proving test in `api/_lib.test.ts`:
 | **$0 / `no_payment_required` → active** | ❌ (R1 / A1) |
 | **partial refund → does NOT revoke** | ❌ (R3 / A2) |
 | full refund → revokes | ⚠️ helper not extracted |
-| idempotent record (upsert on session id) | ⚠️ implicit (PK), no test |
+| idempotent record (upsert on session id) | ✅ (`api/entitlement-idempotency.test.ts`) |
 
 Goal: every row ✅ with a pure unit test. Fill top-down by backlog rank.
 
