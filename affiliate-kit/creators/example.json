@@ -1,0 +1,13 @@
+{
+  "segment": "youtube",
+  "greetingName": "Sam",
+  "creatorName": "Sam's Money Diary",
+  "ref": "creator-example",
+  "code": "EXAMPLE50",
+  "buyerDiscountPct": 50,
+  "commissionPct": 20,
+  "commissionMonths": 12,
+  "startDate": "January 2027",
+  "personalNote": "Thank you for jumping in. Questions, ideas, or a viewer who needs help? Just reach out, anytime.",
+  "signoff": "Paul"
+}
