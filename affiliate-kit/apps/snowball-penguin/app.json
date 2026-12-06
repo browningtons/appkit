@@ -1,0 +1,54 @@
+{
+  "name": "Snowball Penguin",
+  "domain": "snowballpenguin.app",
+  "supportEmail": "support@snowballpenguin.app",
+  "payoutBy": "Paul",
+
+  "colors": {
+    "panel": "#073B5C",
+    "accent": "#27B8D6",
+    "background": "#F3F8FB",
+    "ink": "#0F2233",
+    "muted": "#4A6274",
+    "line": "#D6E4EC",
+    "accentSoft": "#E2F4F9",
+    "badgeText": "#CFEFF7"
+  },
+  "logoWhite": "assets/sp-lockup-white.png",
+  "heroArt": "assets/pebble-offer.png",
+  "segmentArt": "assets/pebble-snowball.png",
+
+  "owner": {
+    "name": "Golden Data",
+    "domain": "goldendata.app",
+    "logoWhite": "assets/gd-lockup-white.png",
+    "color": "#0F3D57",
+    "accent": "#FF8A4C"
+  },
+
+  "paidPlan": "Emperor",
+  "yearlyPrice": 49,
+  "monthlyPrice": 5,
+  "refundDays": 30,
+
+  "mission": "more folks find their way out of debt",
+  "productFacts": [
+    "<b>Snowball Penguin</b> is a debt-payoff planner. Add your debts and it gives you your debt-free date and the next payment to make.",
+    "<b>Setup takes about 2 minutes.</b> No bank linking, no credit check, no app store download.",
+    "<b>The planner is free.</b> Your code is for <b>Emperor</b>, the paid plan: payment-day reminders, a PDF of the plan, check-in history and cloud sync."
+  ],
+  "houseRule": "talk about what the app does, not what it will save someone: everyone's debts are different.",
+
+  "youtube": {
+    "privacyTip": "<b>Your numbers stay yours.</b> Round or made-up debts work fine on screen. The app is private by default.",
+    "descriptionHook": "Make your debt-payoff plan with Snowball Penguin:",
+    "pinnedHook": "Want your own debt-free date? It takes about 2 minutes:",
+    "videoIdeas": [
+      { "kind": "Long video", "title": "\"We found our debt-free date in 2 minutes\"", "body": "Screen-record the setup start to finish. The date at the end is the payoff." },
+      { "kind": "Long video", "title": "Snowball vs. avalanche, on our debts", "body": "Plan it both ways in the app and compare the dates on camera." },
+      { "kind": "Series", "title": "The monthly check-in", "body": "Once a month: what you paid, what's gone, ahead or behind. People come back for progress." },
+      { "kind": "Short", "title": "\"The day our smallest debt disappears\"", "body": "One date, one reaction. Code on screen, link in your channel." }
+    ],
+    "artOffer": "Want Pebble art for a thumbnail, a logo, or a walkthrough before you film?"
+  }
+}

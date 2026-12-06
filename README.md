@@ -135,6 +135,10 @@ Every app emits the same shared event names, prefixed with `analytics.eventPrefi
 
 Use `trackEvent(name, data)` for app-specific events. The kit doesn't try to be a full analytics framework — it's just a thin wrapper on `@vercel/analytics`.
 
+## Affiliate kit
+
+[`affiliate-kit/`](./affiliate-kit) makes the welcome PDF a creator affiliate gets: their code, link, earnings and payouts, plus a playbook page for their platform (YouTube today). Each app adds one `app.json`; Snowball Penguin is the worked example. It isn't part of the npm package.
+
 ## Skills
 
 The companion methodology skills (`app-design-port`, `app-voice`, `brand-kit`, `launch-checklist`, `persona-walkthrough`) live in [`browningtons/claude-skills`](https://github.com/browningtons/claude-skills) and install into both Claude Code and Codex via `./bin/link-skills.sh`. `brand-kit` (artwork audit + platform icon generator) moved there so every shared skill stays in one repo.
