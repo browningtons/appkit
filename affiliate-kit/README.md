@@ -38,7 +38,9 @@ the app or in the project's files.
 Copy `apps/snowball-penguin/`, swap the assets, and edit `app.json`. Money
 figures on the page ($24.50 first year, $4.90 earned) are computed from
 `yearlyPrice` and the creator's percentages. `productFacts` are HTML list items.
-`owner` is the parent company in the footer.
+`owner` is the parent company in the footer. Re-verify each app's checkout
+behavior (for example, whether `?ref=` is attribution-only and the buyer must
+type the promo code at checkout) before shipping copy that describes it.
 
 ## A new creator type
 
