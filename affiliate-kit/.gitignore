@@ -1,0 +1,4 @@
+out/
+# Real creators' files stay out of this public repo; keep them with the app.
+creators/*
+!creators/example.json

@@ -1,0 +1,77 @@
+<div class="page yt">
+<style>
+  .yt .bar { background: var(--navy); color: #fff; padding: 0.4in 0.6in 0.34in; position: relative; }
+  .yt .bar .top { display: flex; align-items: center; justify-content: space-between; }
+  .yt .bar .top img { height: 26px; }
+  .yt .bar h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-top: 0.22in; line-height: 1.05; }
+  .yt .bar h1 .hi { color: var(--cyan); }
+  .yt .bar p { font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 8px; max-width: 5in; line-height: 1.5; }
+  .yt .bar img.pebble2 { position: absolute; right: 0.5in; bottom: -0.12in; height: 1.55in; }
+  .yt .wrap { margin: 0.28in 0.6in 0; }
+  .yt .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.32in; }
+  .yt h2 { margin-bottom: 8px; }
+  .yt .paste { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 11.5px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; }
+  .yt .paste .tag { display: block; font-family: Geist, sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; white-space: normal; }
+  .yt .ideas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+  .yt .idea { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+  .yt .idea .k { font-size: 8.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); }
+  .yt .idea .t { font-size: 12.5px; font-weight: 800; color: var(--navy); margin-top: 4px; line-height: 1.25; }
+  .yt .idea .d { font-size: 10.5px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+  .yt .mini { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0.6in; background: var(--owner); color: rgba(255,255,255,0.85);
+              display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; }
+  .yt .mini img { height: 26px; }
+</style>
+  <section class="bar">
+    <div class="top">
+      <img src="{{appDir}}/{{app.logoWhite}}" alt="{{app.name}}">
+      <span class="badge">Your YouTube playbook</span>
+    </div>
+    <h1>Made for your channel,<br><span class="hi">{{creatorName}}.</span></h1>
+    <p>What works on YouTube, ready to copy and paste. Use any of it, change all of it. Your voice is the reason people will listen.</p>
+    <img class="pebble2" src="{{appDir}}/{{app.segmentArt}}" alt="">
+  </section>
+
+  <div class="wrap two">
+    <div>
+      <h2>Where your link goes</h2>
+      <ul class="facts">
+        <li><b>Long videos:</b> the first two lines of the description, so it shows before "more", plus a pinned comment. Links there are clickable.</li>
+        <li><b>Shorts:</b> links in Shorts descriptions and comments aren't clickable. Say <b>{{code}}</b> out loud, put it on screen, and add your link to your channel's links.</li>
+        <li><b>Say the code every time.</b> Anyone who types {{code}} at checkout counts for you, even if they never clicked your link.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Disclose it, every time</h2>
+      <ul class="facts">
+        <li><b>Out loud, early:</b> "I'm a {{app.name}} partner, so I earn a little if you use my code."</li>
+        <li><b>In the description:</b> the last line of the block below does it for you.</li>
+        <li><b>In YouTube Studio:</b> under Paid promotion, choose "Yes, my video includes branded content."</li>
+        <li>{{app.youtube.privacyTip}}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap two">
+    <div class="paste"><span class="tag">Description · copy and paste</span>{{app.youtube.descriptionHook}} https://{{linkText}}
+Code {{code}} = {{buyerDiscountPct}}% off your first year of {{app.paidPlan}}.
+(I'm a partner and earn a commission if you sign up through my link or code.)</div>
+    <div class="paste"><span class="tag">Pinned comment · copy and paste</span>{{app.youtube.pinnedHook}} https://{{linkText}}
+Use {{code}} for {{buyerDiscountPct}}% off year one. (Partner link, I earn a cut.)</div>
+  </div>
+
+  <div class="wrap">
+    <h2>Videos that fit the app</h2>
+    <div class="ideas">
+      {{videoIdeasHtml}}
+    </div>
+  </div>
+
+  <div class="wrap" style="font-size:11.5px;color:var(--muted);line-height:1.5;">
+    {{app.youtube.artOffer}} Ask {{app.payoutBy}} and it's yours.
+  </div>
+
+  <div class="mini">
+    <span>{{app.domain}} · {{app.supportEmail}}</span>
+    <img src="{{appDir}}/{{app.owner.logoWhite}}" alt="{{app.owner.name}}">
+  </div>
+</div>

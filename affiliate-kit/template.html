@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to the party, {{greetingName}} · {{app.name}} creator partner</title>
+<style>
+  @font-face { font-family: Geist; src: url({{fontDir}}/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: GeistMono; src: url({{fontDir}}/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  @page { size: Letter; margin: 0; }
+  :root {
+    --navy: {{app.colors.panel}}; --cyan: {{app.colors.accent}}; --snow: {{app.colors.background}};
+    --ink: {{app.colors.ink}}; --muted: {{app.colors.muted}}; --line: {{app.colors.line}}; --cyan-soft: {{app.colors.accentSoft}};
+    --badge-text: {{app.colors.badgeText}}; --owner: {{app.owner.color}}; --owner-accent: {{app.owner.accent}};
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; }
+  .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  body { font-family: Geist, system-ui, sans-serif; color: var(--ink); background: var(--snow);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: GeistMono, ui-monospace, monospace; }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; padding: 0.42in 0.6in 0.85in; position: relative; }
+  .hero .top { display: flex; align-items: center; justify-content: space-between; }
+  .hero .top img { height: 34px; }
+  .badge { font-size: 9.5px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+           border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 6px 12px; color: var(--badge-text); }
+  .hero h1 { font-size: 44px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; margin-top: 0.32in; max-width: 4.9in; }
+  .hero h1 .hi { color: var(--cyan); }
+  .hero p.lede { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.88); margin-top: 14px; max-width: 4.6in; }
+  .pebble { position: absolute; right: 0.45in; bottom: -0.18in; height: 2.75in; }
+
+  /* Kit */
+  .kit { margin: -0.55in 0.6in 0; position: relative; z-index: 2; background: #fff; border-radius: 16px;
+         box-shadow: 0 10px 30px rgba(7,59,92,0.16); display: grid; grid-template-columns: 1fr 1.5fr 1fr; overflow: hidden; }
+  .kit > div { padding: 18px 20px 18px; border-right: 1px solid var(--line); }
+  .kit > div:last-child { border-right: 0; }
+  .eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .big { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 6px; letter-spacing: -0.01em; }
+  .link { font-size: 11.5px; font-weight: 600; color: var(--navy); margin-top: 12px; white-space: nowrap; background: var(--cyan-soft);
+          border-radius: 8px; padding: 8px 10px; display: block;  }
+  .kit .note { font-size: 11px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
+
+  /* Body */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.38in; margin: 0.24in 0.6in 0; }
+  h2 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 10px; }
+  ul.facts { list-style: none; }
+  ul.facts li { font-size: 12px; line-height: 1.5; padding: 5px 0 5px 18px; border-top: 1px solid var(--line); position: relative; }
+  ul.facts li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+  ul.facts b, ol.steps b { color: var(--navy); }
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; font-size: 12px; line-height: 1.5; padding: 5px 0 5px 30px; border-top: 1px solid var(--line); position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 5px; width: 20px; height: 20px; border-radius: 6px;
+                        background: var(--navy); color: #fff; font: 700 11px/20px GeistMono, monospace; text-align: center; }
+  .math { margin-top: 12px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .math .lbl { font-size: 10.5px; color: rgba(255,255,255,0.75); line-height: 1.35; }
+  .math .val { font-size: 22px; font-weight: 700; color: var(--cyan); }
+
+  .rules { margin: 0.18in 0.6in 0; padding: 12px 16px; border: 1px dashed #A9C6D6; border-radius: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .rules b { color: var(--ink); }
+
+  .sign { margin: 0.18in 0.6in 0; font-size: 12.5px; line-height: 1.5; }
+  .sign .name { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; margin-top: 2px; }
+
+  /* Footer */
+  footer { position: absolute; left: 0; right: 0; bottom: 0; background: var(--owner); color: #fff;
+           padding: 16px 0.6in; display: flex; align-items: center; justify-content: space-between; }
+  footer .by { font-size: 9px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+  footer img { height: 40px; display: block; }
+  footer .contact { text-align: right; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.88); }
+  footer .contact .accent { color: var(--owner-accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <div class="top">
+      <img src="{{appDir}}/{{app.logoWhite}}" alt="{{app.name}}">
+      <span class="badge">{{segmentLabel}} Partner · {{startDate}}</span>
+    </div>
+    <h1>Welcome to the party, <span class="hi">{{greetingName}}.</span></h1>
+    <p class="lede">You're officially a {{app.name}} creator partner. Your people get a real discount, you get paid for every one of them who signs up, and {{app.mission}}. Everything you need is on this page.</p>
+    <img class="pebble" src="{{appDir}}/{{app.heroArt}}" alt="">
+  </section>
+
+  <section class="kit">
+    <div>
+      <div class="eyebrow">Your code</div>
+      <div class="big mono">{{code}}</div>
+      <div class="note"><b>{{buyerDiscountPct}}% off</b> their first year of {{app.paidPlan}}.</div>
+    </div>
+    <div>
+      <div class="eyebrow">Your link</div>
+      <a class="link mono" href="https://{{linkText}}">{{linkText}}</a>
+      <div class="note">Clicking this link credits the sale to you — they still type {{code}} at checkout for the discount.</div>
+    </div>
+    <div>
+      <div class="eyebrow">You earn</div>
+      <div class="big">{{commissionPct}}%</div>
+      <div class="note">of everything each buyer pays in their first {{commissionMonths}} months.</div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>What you're sharing</h2>
+      <ul class="facts">
+        {{productFactsHtml}}
+        <li><b>{{app.paidPlan}} is ${{yearlyPrice}} a year or ${{monthlyPrice}} a month.</b> With {{code}}, the first year is <b>${{discountedYear}}</b>.</li>
+        <li><b>{{app.refundDays}}-day money-back guarantee.</b> If it isn't useful, they ask and get a full refund.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How you get paid</h2>
+      <ol class="steps">
+        <li>Someone signs up for {{app.paidPlan}} through <b>your link</b> or types <b>{{code}}</b> at checkout.</li>
+        <li>Each payment they make in their first {{commissionMonths}} months counts toward your {{commissionPct}}%.</li>
+        <li>A payment is yours once it clears the <b>{{app.refundDays}}-day refund window</b>.</li>
+        <li>{{app.payoutBy}} pays you <b>once a month</b> for everything that cleared the month before.</li>
+      </ol>
+      <div class="math">
+        <div class="lbl">One yearly signup with {{code}}:<br>they pay ${{discountedYear}}, you earn</div>
+        <div class="val mono">${{earnPerYearly}}</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rules">
+    <b>Two house rules.</b> Say you're a partner when you share it (a quick "I get a cut if you use my code" or #ad does it). And {{app.houseRule}}
+  </div>
+
+  <div class="sign">
+    {{personalNote}}
+    <div class="name">{{signoff}}</div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="by">{{app.name}} is a product of</div>
+      <img src="{{appDir}}/{{app.owner.logoWhite}}" alt="{{app.owner.name}}">
+    </div>
+    <div class="contact">
+      <a href="https://{{app.domain}}">{{app.domain}}</a> · <a href="https://{{app.owner.domain}}" class="accent">{{app.owner.domain}}</a><br>
+      <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>
+    </div>
+  </footer>
+</div>
+{{segmentPage}}
+</body>
+</html>
