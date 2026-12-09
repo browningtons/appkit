@@ -65,6 +65,32 @@ checkout behavior before shipping copy.
 (2 failed, 1 passed), then GREEN (3/3 passed) after updating `template.html`; full
 `npm run verify` green on the branch.
 
+### A27 — Prove the webhook's idempotent-upsert claim with a test — 2026-12-04
+*(Revenue Rail; periodic review)*
+
+`docs/metrics.md`'s money-path invariant table had carried "idempotent
+record (upsert on session id) | ⚠️ implicit (PK), no test" since the
+2026-07-12 seed. The claim was true — `supabase/migrations/0001_entitlements.sql`
+makes `stripe_session_id` the table's `primary key`, and `recordEntitlement`
+(`api/_lib.ts`) upserts with `onConflict: 'stripe_session_id'`, matching it —
+but Stripe's webhook delivery is at-least-once by design, so a redelivered
+`checkout.session.completed` for the same Checkout Session is a real,
+expected production event, not a hypothetical, and nothing proved the kit
+handles it without creating a second row.
+
+New `api/entitlement-idempotency.test.ts` backs a fake Supabase table with an
+actual `Map` keyed by `stripe_session_id` (true upsert-by-primary-key
+semantics, not just a call-count mock) and sends the identical
+`checkout.session.completed` event through `stripeWebhook` twice. Confirmed
+red first: swapping the fake table's key to a random id per call (simulating
+a bare `.insert()` with no matching constraint) makes the test fail
+`expected 2 to be 1`; reverted, green against the real handler. A second
+test pins the companion case — two distinct sessions for the same buyer each
+get their own row, so the fix doesn't collapse into "one row per email."
+
+**Verified:** `npm run verify` (lint, 223/223 tests — 2 new, build, 0 production
+vulnerabilities) and `npm run build:lib`, both green.
+
 ### A25 — Boot re-verify's unconditional revoke branch had no `unlocksHere` guard — 2026-11-25
 *(Revenue Rail; closes R16, filed 2026-11-22 as Meseeks `cba7b907`)*
 
