@@ -154,13 +154,23 @@ wear that prefix.
 ## Carry the audit gate
 
 appkit's production dependencies become *your* production dependencies. Copy
-both halves of the gate, not just the first:
+all three pieces, not just the package.json line:
 
 ```jsonc
 // package.json
-"audit:deps": "npm audit --omit=dev --audit-level=low",
-"verify": "npm run lint && npm test && npm run build && npm run audit:deps"
+"audit:deps": "node scripts/audit-retry.mjs",
+"verify": "npm run lint && npm run test:coverage && npm run build && npm run audit:deps"
 ```
+
+Also copy [`scripts/audit-retry.mjs`](scripts/audit-retry.mjs). `audit:deps`
+used to call `npm audit --omit=dev --audit-level=low` directly (appkit #22);
+npm's classic audit endpoint intermittently returns a bare 400 unrelated to
+any real finding — observed failing the scheduled gate on two other repos
+two days running against a lockfile that audited clean moments later. A real
+finding is deterministic and still fails every retry attempt, so the wrapper
+never hides an actual vulnerability, only registry flakiness. Skipping it
+means your gate can go red for a reason that has nothing to do with your
+dependencies.
 
 1. **On push / PR** — call `npm run audit:deps` from your CI workflow.
 2. **On a clock** — copy `.github/workflows/dependency-audit.yml`. This is the
