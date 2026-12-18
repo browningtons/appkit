@@ -117,7 +117,7 @@ export default function UpgradeModal({ onClose, onRestore, source }: UpgradeModa
         {/* Price */}
         <div className="px-6 pt-5 pb-3 text-center">
           <div className="text-4xl font-bold text-stone-800">{upgrade.price}</div>
-          <div className="text-xs text-stone-400 mt-1">{upgrade.priceCaption}</div>
+          <div className="text-xs text-stone-500 mt-1">{upgrade.priceCaption}</div>
         </div>
 
         {/* Features */}
@@ -155,7 +155,7 @@ export default function UpgradeModal({ onClose, onRestore, source }: UpgradeModa
           <button
             type="button"
             onClick={onRestore}
-            className="min-h-[44px] inline-flex items-center justify-center px-3 text-[11px] text-stone-400 hover:text-stone-600 underline underline-offset-2 transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center px-3 text-xs text-stone-600 hover:text-stone-900 underline underline-offset-2 transition-colors"
           >
             Already purchased? Restore
           </button>
@@ -163,7 +163,7 @@ export default function UpgradeModal({ onClose, onRestore, source }: UpgradeModa
 
         {/* Trust */}
         <div className="bg-stone-50 px-6 py-3 text-center border-t border-stone-100">
-          <p className="text-[10px] text-stone-400 leading-relaxed">{upgrade.trustLine}</p>
+          <p className="text-xs text-stone-500 leading-relaxed">{upgrade.trustLine}</p>
         </div>
       </div>
     </div>
