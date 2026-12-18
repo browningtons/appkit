@@ -35,6 +35,7 @@ import {
   revokeByPaymentIntent,
   serverModeEnabled,
   serverModePartiallyConfigured,
+  sessionRefundedInFull,
 } from './_lib';
 import { errorLogFields, log } from './_log';
 import { assertLiveStripeKeys } from './_stripe-mode';
@@ -120,8 +121,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         // The webhook session isn't line-item-expanded; retrieve it so the
         // Pro match in entitlementFromSession has data to work with.
         const full = await stripe.checkout.sessions.retrieve(session.id, {
-          expand: ['line_items'],
+          expand: ['line_items', 'payment_intent.latest_charge'],
         });
+        // charge.refunded can arrive before this event (Stripe does not order
+        // deliveries); revoke then matched no row. Granting now would leave a
+        // refunded buyer active, so skip a session already refunded in full.
+        if (sessionRefundedInFull(full)) break;
         const row = entitlementFromSession(full, priceId, productId);
         // recordEntitlement swallows its own error (logs, returns false) so
         // verify-purchase's best-effort safety-net call never 500s a buyer
