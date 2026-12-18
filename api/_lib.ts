@@ -183,7 +183,16 @@ export function getSupabase(): SupabaseClient | null {
 
 const TABLE = 'entitlements';
 
-/** Upsert an active entitlement. No-op (returns false) if server mode is off. */
+/**
+ * Record an active entitlement. No-op (returns false) if server mode is off.
+ *
+ * `ignoreDuplicates` makes this ON CONFLICT DO NOTHING, not DO UPDATE: a row
+ * that already exists for the session is left exactly as it is. A plain upsert
+ * would overwrite a `refunded` row back to `active` whenever the grant is
+ * replayed — a late `checkout.session.completed` redelivery, or the buyer
+ * reloading the success URL (verify-purchase GET also records) — handing a
+ * refunded buyer Pro again via restore-by-email.
+ */
 export async function recordEntitlement(row: EntitlementRow): Promise<boolean> {
   const db = getSupabase();
   if (!db) return false;
@@ -191,6 +200,7 @@ export async function recordEntitlement(row: EntitlementRow): Promise<boolean> {
     .from(TABLE)
     .upsert({ ...row, updated_at: new Date().toISOString() }, {
       onConflict: 'stripe_session_id',
+      ignoreDuplicates: true,
     });
   if (error) {
     log.error('recordEntitlement error', errorLogFields(error));

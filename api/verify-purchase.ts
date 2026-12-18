@@ -88,11 +88,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(400).json({ error: 'missing session_id' });
       }
       const session = await stripe.checkout.sessions.retrieve(sessionId, {
-        expand: ['line_items'],
+        expand: ['line_items', 'payment_intent.latest_charge'],
       });
       const paid = sessionIsSettled(session.payment_status);
       const matches = lineItemMatchesPro(session.line_items, priceId, productId);
-      const verified = paid && matches;
+      const verified = paid && matches && !sessionRefundedInFull(session);
       // In server mode, persist on confirmation too — this is a safety net in
       // case the webhook is delayed or wasn't configured. No-op in client mode.
       if (verified) {
