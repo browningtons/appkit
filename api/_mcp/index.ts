@@ -36,3 +36,12 @@ export {
   type Prompt,
   type McpServerOptions,
 } from './handler';
+export {
+  supabaseIssuer,
+  protectedResourceMetadata,
+  resourceMetadataUrl,
+  unauthorizedResponse,
+  bearerToken,
+  safeNextPath,
+  type ProtectedResourceOptions,
+} from './oauth';
