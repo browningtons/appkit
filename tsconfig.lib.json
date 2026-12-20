@@ -17,6 +17,7 @@
     "src/stripe.d.ts",
     "api/_lib.ts",
     "api/verify-purchase.ts",
-    "api/stripe-webhook.ts"
+    "api/stripe-webhook.ts",
+    "api/_mcp"
   ]
 }

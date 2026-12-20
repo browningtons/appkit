@@ -1,7 +1,7 @@
 {
   "name": "@browningtons/appkit",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Shared paywall + entitlement starter for shipping small monetized React apps.",
   "repository": {
@@ -28,6 +28,10 @@
     "./stripe-webhook": {
       "types": "./dist/stripe-webhook.d.ts",
       "import": "./dist/stripe-webhook.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
     },
     "./migrations/*": "./supabase/migrations/*"
   },
