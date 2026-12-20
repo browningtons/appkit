@@ -64,6 +64,13 @@ export { default, config } from '@browningtons/appkit/stripe-webhook';
 The `config` re-export on the webhook is required — it disables body parsing so
 Stripe signature verification works.
 
+### MCP server (every app)
+
+Every app's MCP server uses the shared shape in `@browningtons/appkit/mcp`
+(annotation constants, answer stamps, the money snapshot for finance apps) and
+pins it with one test: `expect(checkToolSurface(specs, { finance: true })).toEqual([])`.
+A new server can use `createMcpHandler`. Full guide: [docs/mcp-kit.md](docs/mcp-kit.md).
+
 ## 4. Environment variables (Vercel)
 
 [`.env.example`](.env.example) is the canonical manifest — it lists every

@@ -46,6 +46,25 @@ naming the `verify` job from `ci.yml`, plus `deletion` and
 
 ## Completed
 
+### A27 — Shared MCP kit (`@browningtons/appkit/mcp`) — 2026-12-20
+*(Paul's ask in the Finance project, 2026-12-19: every app gets an MCP with the same shape, built once in appkit, modeled on the Golden Data MCP)*
+
+Added `api/_mcp/` (contract, money snapshot, conformance check, dependency-free
+Streamable HTTP handler) as a fifth package entry, `./mcp`, and
+[docs/mcp-kit.md](mcp-kit.md). Package version 1.2.0; apps install it once the
+`v1.2.0` tag exists. Snowball Penguin adopts it first (its existing SDK server
+gains `get_money_snapshot` and `get_upcoming_payments`).
+
+Done means: (1) `checkToolSurface` names a missing hint, a write without
+`confirm`, and a finance app without `get_money_snapshot`; (2) `mergeMoneySnapshots`
+adds two apps' holdings into one net worth; (3) the handler answers 401/405,
+initialize, tools, prompts, batches and notifications and never leaks a thrown
+error; (4) `npm run lint`, `tsc -b`, `tsup` (emits `dist/mcp.*`), `test:coverage`
+and `build` pass. Verified locally 2026-12-20: 238 tests, `api/_mcp` 91% lines.
+Unverified: the `v1.2.0` tag (Paul tags after merge). Follow-ups: OAuth moves here
+only with Paul's word (auth); a Mission Control client that merges every finance
+app's snapshot.
+
 ### A26 — Guard `affiliate-kit` copy against auto-applied checkout claims — 2026-12-08
 *(Paul-approved via Rookery handoff `#110` job C; closes Meseeks `c90f73a2`, filed from Trust Ledger PR `#44`)*
 

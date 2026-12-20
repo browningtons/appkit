@@ -19,6 +19,7 @@ Extracted from [Our Family Lizard](https://ourfamilylizard.com). The patterns ar
 - **`api/verify-purchase.ts`** — Vercel serverless route that verifies Stripe Checkout sessions and email-based restores. The restore path is IP rate-limited and uses Stripe Customer search (with a recent-session scan as fallback)
 - **`api/stripe-webhook.ts`** — optional Stripe webhook for durable server-side entitlement (grant on `checkout.session.completed`, revoke on a full `charge.refunded` or a lost `charge.dispute.closed`). No-op until you set the Supabase env vars — see below
 - **Analytics layer** — UTM capture, Stripe `client_reference_id` decoration, named funnel events on Vercel Analytics
+- **MCP kit (`@browningtons/appkit/mcp`)** — the one shape every app's MCP server shares: annotation constants, a freshness `stamp` on every answer, the `MoneySnapshot` every finance app returns (debts, bank accounts, retirement, crypto) with a merge for Mission Control, a conformance check for each app's tool list, and a small dependency-free Streamable HTTP handler. See [docs/mcp-kit.md](docs/mcp-kit.md)
 
 ## Per-app contract: `kit.config.ts`
 
