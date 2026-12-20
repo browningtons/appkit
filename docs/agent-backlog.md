@@ -46,6 +46,15 @@ naming the `verify` job from `ci.yml`, plus `deletion` and
 
 ## Completed
 
+### A28 — MCP sign-in helpers on Supabase's OAuth 2.1 server — 2026-12-20
+*(Paul approved on the Finance thread's decision card: "Yes, move sign-in into appkit")*
+
+`api/_mcp/oauth.ts`: protected-resource metadata naming Supabase Auth, the 401 pointer, bearer
+parsing and a safe return path for the consent round-trip. Version 1.3.0. Done means: the metadata
+and 401 match RFC 9728's shapes (tested), `safeNextPath` refuses off-site paths (tested), lint, tsc,
+tsup and tests green. Unverified: a live claude.ai connection (needs the Supabase switch on).
+
+
 ### A27 — Shared MCP kit (`@browningtons/appkit/mcp`) — 2026-12-20
 *(Paul's ask in the Finance project, 2026-12-19: every app gets an MCP with the same shape, built once in appkit, modeled on the Golden Data MCP)*
 

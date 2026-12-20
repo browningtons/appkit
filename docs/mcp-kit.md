@@ -51,8 +51,32 @@ accounts, Roth IRA and crypto, one net worth.
    OAuth discovery stays in the app; Snowball Penguin's `api/_mcp-oauth.ts` is the
    reference until it moves here.
 
+## Sign-in (claude.ai, ChatGPT, Claude Code)
+
+Approved by Paul 2026-12-20. Supabase Auth's OAuth 2.1 server is the authorization server; the app
+is only the protected resource, so there is no app-side token code, no service-role key and no new
+secret, and RLS scopes every row as before. Helpers in [`api/_mcp/oauth.ts`](../api/_mcp/oauth.ts):
+
+- `protectedResourceMetadata({ resource, supabaseUrl })`: serve it at
+  `/.well-known/oauth-protected-resource/api/mcp` (and without the path suffix). It names
+  `https://<ref>.supabase.co/auth/v1` as the one authorization server.
+- `unauthorizedResponse(resource)`: the 401 whose `WWW-Authenticate: Bearer resource_metadata=…`
+  starts the client's sign-in.
+- `bearerToken(header)`, then confirm the token with `supabase.auth.getUser(token)` and read with
+  the anon key plus that token.
+- A consent page at `/oauth/consent` calls `supabase.auth.oauth.getAuthorizationDetails`,
+  then `approveAuthorization` or `denyAuthorization`. `safeNextPath` guards the return trip
+  through the app's sign-in page.
+
+Per Supabase project (Paul, in the dashboard): Authentication > OAuth Server on, Authorization
+Path `/oauth/consent`, dynamic client registration on, Site URL set to the app's origin.
+Supabase docs: [OAuth 2.1 server](https://supabase.com/docs/guides/auth/oauth-server/getting-started),
+[MCP authentication](https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication).
+Reference app: finance-app.
+
+Snowball Penguin keeps its own OAuth (`api/_mcp-oauth.ts`): it is live, listed in directory
+checklists, and changing a live connector's sign-in disconnects people. Move it only on purpose.
+
 ## Not here yet
 
-- OAuth (discovery, registration, PKCE, sealed tokens). It is auth, so it moves only
-  with Paul's word; today it lives in snowball-penguin and mission-control.
 - A cross-app client for Mission Control (call each app's `get_money_snapshot` and merge).
