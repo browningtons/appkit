@@ -28,6 +28,7 @@ recovery path for a returning buyer ("Already purchased? Restore") was 11px
 `stone-400` on white (~2.5:1, fails WCAG AA); the price caption and trust line
 were 12px/10px in the same grey. Bumped Restore to `text-xs text-stone-600`, the
 caption and trust line to `text-xs text-stone-500`. Class-only change; no logic.
+2026-12-20 follow-up: `LockedOverlay`'s 10px `stone-400` price line got the same treatment, and a test now guards the modal's Restore link.
 **Left open (Revenue Rail's seam):** `handleRestore` uses `prompt()`/`alert()` and
 shows no in-flight state while `/api/verify-purchase` runs, so a slow response
 looks like nothing happened.

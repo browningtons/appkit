@@ -135,6 +135,14 @@ describe('UpgradeModal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the restore link and trust line legible (>=12px, not stone-400)', async () => {
+    await render(<UpgradeModal source="pdf_button" onClose={() => {}} onRestore={() => {}} />);
+    const restore = button('Already purchased? Restore')!;
+    expect(restore.className).toContain('text-xs');
+    expect(restore.className).not.toMatch(/text-stone-400|text-\[1\d?px\]/);
+    expect(document.body.innerHTML).not.toMatch(/text-\[1[01]px\] text-stone-400/);
+  });
+
   it('embeds the Stripe Buy Button when a real button id is configured', async () => {
     await render(<UpgradeModal source="pdf_button" onClose={() => {}} onRestore={() => {}} />);
 
