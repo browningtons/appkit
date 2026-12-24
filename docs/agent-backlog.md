@@ -20,6 +20,19 @@ was a stale duplicate of the same item, never removed when it closed)
 
 ### ~~A8~~ CLOSED 2026-08-25 — flipped by hand with `workflow` scope (see Completed)
 
+### A28 — Make the modal's Restore link and fine print legible — 2026-12-18
+*(User Journey)*
+
+Traced the gate: fresh load → locked panel → `UpgradeModal` → Restore. The only
+recovery path for a returning buyer ("Already purchased? Restore") was 11px
+`stone-400` on white (~2.5:1, fails WCAG AA); the price caption and trust line
+were 12px/10px in the same grey. Bumped Restore to `text-xs text-stone-600`, the
+caption and trust line to `text-xs text-stone-500`. Class-only change; no logic.
+2026-12-20 follow-up: `LockedOverlay`'s 10px `stone-400` price line got the same treatment, and a test now guards the modal's Restore link.
+**Left open (Revenue Rail's seam):** `handleRestore` uses `prompt()`/`alert()` and
+shows no in-flight state while `/api/verify-purchase` runs, so a slow response
+looks like nothing happened.
+
 ### A24 — `main` has no branch protection, so a red `verify` run merges exactly as easily as a green one — needs-paul
 **Score: 7** — Impact 4, Confidence 5, Risk Reduction 3, Effort 1
 

@@ -24,7 +24,7 @@ export default function LockedOverlay({ onUpgrade, label }: LockedOverlayProps) 
         <Lock size={16} aria-hidden="true" />
       </span>
       <span className="text-xs font-bold text-stone-600">{label || 'Unlock with Pro'}</span>
-      <span className="text-[10px] text-stone-400 mt-0.5">{upgrade.price} {upgrade.priceCaption.toLowerCase()}</span>
+      <span className="text-xs text-stone-500 mt-0.5">{upgrade.price} {upgrade.priceCaption.toLowerCase()}</span>
     </button>
   );
 }
