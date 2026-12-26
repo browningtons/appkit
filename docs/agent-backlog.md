@@ -59,6 +59,18 @@ naming the `verify` job from `ci.yml`, plus `deletion` and
 
 ## Completed
 
+### Dev-dependency advisories: 34 → 9, no criticals — 2026-12-25
+*(Launch Shield)*
+
+CI audits production deps only (`audit:deps`), so dev-tree advisories piled up unseen: 34
+(3 critical: `vite`, `tar`, `cross-spawn`). Bumped in the lockfile (`vite` 8.4.6, `vitest` 4.1.12,
+`cross-spawn`, `typescript-eslint` and others); no production dependency moved. The 9 left
+(5 high, 4 moderate) all involve the `@vercel/node` tree (`glob`, `minimatch`, `tar`, `undici`,
+`path-to-regexp`, `ajv`, …); npm's offered fix is a downgrade to `@vercel/node` 3.0.1, not taken.
+
+Runner note: npm 10.8.2 crashes (`Cannot read properties of null (reading 'edgesOut')`) on
+`audit fix` / `update` here; `npx npm@11` works, and npm 10 `npm ci` accepts the result.
+
 ### A28 — MCP sign-in helpers on Supabase's OAuth 2.1 server — 2026-12-20
 *(Paul approved on the Finance thread's decision card: "Yes, move sign-in into appkit")*
 
