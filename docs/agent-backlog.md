@@ -9,6 +9,18 @@ risks in [docs/launch-risk-register.md](launch-risk-register.md).
 
 ## Active
 
+### 2026-12-27 - Trust Ledger: setup docs described old server-mode behaviour
+
+- `.env.example` still said two of the three server-mode vars turn server mode
+  on and fail silently. Since 2026-08-01 all three are required and the webhook
+  returns 500 on the half-configured case.
+- The `ADOPTING.md` smoke test used `stripe trigger`, which cannot create or
+  flip a row for your own price. It now uses a test-mode purchase and refund
+  (read from the code and Stripe's fixture behaviour, not run against Stripe).
+- Install commands pinned `v1.0.0`. They now pin `v1.1.0` and say what it lacks.
+- `[→ launch-shield]` Nothing checks the install pin against the newest tag, or
+  that `package.json`'s version (1.3.0) has one (newest is `v1.1.0`).
+
 ### ~~A1~~ CLOSED 2026-07-24 — promo/$0 checkout now unlocks Pro (see Completed)
 
 ### ~~A2~~ CLOSED 2026-09-04 — partial refund no longer revokes Pro (see Completed)

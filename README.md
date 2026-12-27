@@ -92,7 +92,7 @@ a tag. Security fixes propagate by bumping the version — no copied code to kee
 in sync across apps.
 
 ```bash
-npm install github:browningtons/appkit#v1.0.0
+npm install github:browningtons/appkit#v1.1.0
 ```
 
 Then wire the client, re-export the API routes in one line each, and set the
