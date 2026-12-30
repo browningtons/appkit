@@ -13,9 +13,9 @@
 //        charge.dispute.closed
 //   3. Copy the signing secret into STRIPE_WEBHOOK_SECRET (Vercel env).
 //
-// Local testing:
+// Local testing: forward your own test-mode events, then buy and refund through
+// your Payment Link (`stripe trigger` makes its own product, so no row appears):
 //   stripe listen --forward-to localhost:3000/api/stripe-webhook
-//   stripe trigger checkout.session.completed
 //
 // Environment variables:
 //   STRIPE_SECRET_KEY          — Stripe secret key

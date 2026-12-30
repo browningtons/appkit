@@ -12,7 +12,8 @@
 //   STRIPE_PRICE_ID    — Pro tier price ID  (e.g. price_1ABC...)
 //   STRIPE_PRODUCT_ID  — Pro tier product ID (e.g. prod_ABC...)
 //
-// In server-entitlement mode (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY set),
+// In server-entitlement mode (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY +
+// STRIPE_WEBHOOK_SECRET all set),
 // GET also records the verified session in the durable store, and POST reads
 // entitlement straight from that store instead of scanning Stripe. See _lib.ts.
 

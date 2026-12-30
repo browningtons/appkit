@@ -8,17 +8,19 @@ no per-app code divergence.
 ## 1. Install
 
 ```bash
-npm install github:browningtons/appkit#v1.0.0
-```
-
-Pin a tag (`#v1.0.0`), not a branch — that's your version. A `prepare` script
-builds the library on install, so there's nothing else to run.
-
-To upgrade later: bump the tag and reinstall.
-
-```bash
 npm install github:browningtons/appkit#v1.1.0
 ```
+
+Pin a tag (`#v1.1.0`), not a branch — that's your version. A `prepare` script
+builds the library on install, so there's nothing else to run.
+
+To upgrade later: bump the tag in the same command and reinstall.
+
+> **`v1.1.0` is the newest tag, and `main` is ahead of it.** The tag does not
+> include the MCP kit (`@browningtons/appkit/mcp`, below) or the fix that stops
+> a replayed grant from re-activating a refunded entitlement in server mode
+> ([#49](https://github.com/browningtons/appkit/pull/49)). Wait for a newer tag
+> before launching server mode or importing `/mcp`.
 
 ## 2. Wire the client
 
@@ -142,18 +144,21 @@ wear that prefix.
    endpoint is subscribed to it, so a buyer who wins a chargeback keeps Pro
    forever until you add it. Put the signing secret in `STRIPE_WEBHOOK_SECRET`.
 
-3. Smoke-test before launch:
+3. Smoke-test before launch, with your **test-mode** keys, price and webhook
+   secret. Buy Pro once through your own Payment Link with a
+   [test card](https://docs.stripe.com/testing): a row appears, `status=active`.
+   Then refund that payment in full from the Stripe Dashboard: the same row
+   flips to `refunded`.
 
-   ```bash
-   stripe listen --forward-to localhost:3000/api/stripe-webhook
-   stripe trigger checkout.session.completed   # row appears, status=active
-   stripe trigger charge.refunded              # row flips to refunded
-   ```
+   `stripe trigger` can't stand in for this. It creates its own product and
+   charge, so the checkout doesn't match your `STRIPE_PRICE_ID` and the refund
+   doesn't touch your row. For a local run, forward your real test events with
+   `stripe listen --forward-to localhost:3000/api/stripe-webhook`.
 
 ## Upgrade discipline
 
 - Import only from the package's public entry points (`@browningtons/appkit`,
-  `/server`, `/verify-purchase`, `/stripe-webhook`). Reaching into internals
+  `/server`, `/verify-purchase`, `/stripe-webhook`, `/mcp`). Reaching into internals
   defeats versioned upgrades.
 - When appkit ships a security fix, bump every app's pinned tag. Track which
   app is on which version (the launch-checklist review verifies this).
